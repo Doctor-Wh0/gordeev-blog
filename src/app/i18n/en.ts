@@ -3,6 +3,7 @@ import { NavTranslations, AboutTranslations } from './types';
 export const navEn: NavTranslations = {
   home: 'Home',
   projects: 'Projects',
+  articles: 'Articles',
   thoughts: 'Thoughts',
   chat: 'Chat',
   about: 'About',

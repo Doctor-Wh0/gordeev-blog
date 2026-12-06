@@ -3,6 +3,7 @@ export type Lang = 'ru' | 'en' | 'it';
 export interface NavTranslations {
   home: string;
   projects: string;
+  articles: string;
   thoughts: string;
   chat: string;
   about: string;

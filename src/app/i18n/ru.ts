@@ -3,6 +3,7 @@ import { NavTranslations, AboutTranslations } from './types';
 export const navRu: NavTranslations = {
   home: 'Домашняя',
   projects: 'Проекты',
+  articles: 'Статьи',
   thoughts: 'Мысли',
   chat: 'Общение',
   about: 'Обо мне',
