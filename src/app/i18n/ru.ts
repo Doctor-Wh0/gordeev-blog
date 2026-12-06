@@ -1,4 +1,10 @@
-import { NavTranslations, AboutTranslations } from './types';
+import { HomeTranslations, NavTranslations, AboutTranslations } from './types';
+
+export const homeRu: HomeTranslations = {
+  name: 'Гордеев Максим',
+  role: 'FullStack developer',
+  badge: 'Открыт к предложениям',
+};
 
 export const navRu: NavTranslations = {
   home: 'Домашняя',

@@ -1,5 +1,11 @@
 export type Lang = 'ru' | 'en' | 'it';
 
+export interface HomeTranslations {
+  name: string;
+  role: string;
+  badge: string;
+}
+
 export interface NavTranslations {
   home: string;
   projects: string;

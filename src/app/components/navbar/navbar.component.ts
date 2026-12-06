@@ -41,7 +41,6 @@ export class NavbarComponent {
     { path: '/projects', label: this.langService.nav().projects },
     { path: '/articles', label: this.langService.nav().articles },
     { path: '/thoughts', label: this.langService.nav().thoughts },
-    { path: '/chat', label: this.langService.nav().chat },
   ]);
 
   constructor(public langService: LanguageService) {}

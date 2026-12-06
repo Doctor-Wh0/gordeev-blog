@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { LanguageService } from '../../services/language.service';
 
 @Component({
   selector: 'app-home',
@@ -7,8 +8,9 @@ import { Component } from '@angular/core';
     <section class="hero">
       <div class="hero-overlay"></div>
       <div class="hero-content">
-        <h1 class="hero-name">Гордеев Максим</h1>
-        <p class="hero-role">FullStack developer</p>
+        <h1 class="hero-name">{{ home().name }}</h1>
+        <p class="hero-role">{{ home().role }}</p>
+        <p class="hero-badge">{{ home().badge }}</p>
         <div class="hero-socials">
           <a href="mailto:maksim.gordeew2012@yandex.com" class="social-btn" aria-label="Email">
             <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
@@ -16,7 +18,7 @@ import { Component } from '@angular/core';
           <a href="https://www.instagram.com/maxxim_gordeev/" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram">
             <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 1A4.6 4.6 0 0 0 3 7.6v8.8C3 19.38 4.62 21 7.6 21h8.8a4.6 4.6 0 0 0 4.6-4.6V7.6C21 4.62 19.38 3 16.4 3H7.6m9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
           </a>
-          <a href="https://www.vk.com/max_yandex" target="_blank" rel="noopener" class="social-btn" aria-label="VK">
+          <a href="https://vk.ru/stoico_lucius" target="_blank" rel="noopener" class="social-btn" aria-label="VK">
             <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M12.7 18.4c-5.8 0-9.1-4-9.2-10.7h2.9c.1 4.9 2.3 6.9 4 7.3V7.7h2.7v4.1c1.7-.2 3.4-2.1 4-4.1h2.7c-.5 2.5-2.2 4.4-3.4 5.2 1.2.6 3.1 2.3 3.9 5.5h-3c-.6-2-2.1-3.5-4.2-3.7v3.7h-.4z"/></svg>
           </a>
           <a href="https://github.com/Doctor-Wh0" target="_blank" rel="noopener" class="social-btn" aria-label="GitHub">
@@ -89,6 +91,19 @@ import { Component } from '@angular/core';
     .hero-role {
       font-size: 1.3rem;
       opacity: 0.85;
+      margin: 0 0 0.8rem;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.25);
+      border: 1px solid rgba(37, 99, 235, 0.5);
+      color: #fff;
       margin: 0 0 1.8rem;
     }
 
@@ -167,4 +182,6 @@ import { Component } from '@angular/core';
     `,
   ],
 })
-export class HomeComponent {}
+export class HomeComponent {
+  home = inject(LanguageService).home;
+}

@@ -1,13 +1,13 @@
 import { Component, computed, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { MarkdownModule } from 'ngx-markdown';
+import { MarkdownComponent } from 'ngx-markdown';
 import { getArticle, localized } from '../../articles';
 import { LanguageService } from '../../services/language.service';
 
 @Component({
   selector: 'app-article',
   standalone: true,
-  imports: [RouterLink, MarkdownModule],
+  imports: [RouterLink, MarkdownComponent],
   template: `
     @if (article()) {
       <div class="article-page">

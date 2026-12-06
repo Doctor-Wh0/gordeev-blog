@@ -104,6 +104,11 @@ nav, .logo, .burger, .burger div, .nav-links a, .nav-links {
     z-index: 2;
 }
 
+main {
+    padding-top: 8vh;
+    min-height: 100vh;
+}
+
 /* Responsive */
 @media screen and (max-width: 1024px) {
     .nav-links {

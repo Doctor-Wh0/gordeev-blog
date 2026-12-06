@@ -1,4 +1,4 @@
 export * from './types';
-export { navRu, aboutRu } from './ru';
-export { navEn, aboutEn } from './en';
-export { navIt, aboutIt } from './it';
+export { homeRu, navRu, aboutRu } from './ru';
+export { homeEn, navEn, aboutEn } from './en';
+export { homeIt, navIt, aboutIt } from './it';
