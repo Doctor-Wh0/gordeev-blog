@@ -1,0 +1,21 @@
+export type Lang = 'ru' | 'en' | 'it';
+
+export interface NavTranslations {
+  home: string;
+  projects: string;
+  thoughts: string;
+  chat: string;
+  about: string;
+}
+
+export interface AboutTranslations {
+  title: string;
+  role: string;
+  summary: string;
+  experienceTitle: string;
+  skillsTitle: string;
+  projectsTitle: string;
+  educationTitle: string;
+  contactTitle: string;
+  // experience entries will be in a separate array
+}
