@@ -15,7 +15,40 @@ export interface NavTranslations {
   about: string;
 }
 
+export interface AboutExperience {
+  company: string;
+  period: string;
+  role: string;
+  points: string[];
+}
+
+export interface AboutSkillGroup {
+  label: string;
+  items: string[];
+}
+
+export interface AboutProject {
+  title: string;
+  desc: string;
+}
+
+export interface AboutEducation {
+  school: string;
+  faculty: string;
+  year: string;
+}
+
+export interface AboutContact {
+  email: string;
+  telegram: string;
+  telegramUrl: string;
+  hh: string;
+  github: string;
+  phone: string;
+}
+
 export interface AboutTranslations {
+  name: string;
   title: string;
   role: string;
   summary: string;
@@ -24,5 +57,9 @@ export interface AboutTranslations {
   projectsTitle: string;
   educationTitle: string;
   contactTitle: string;
-  // experience entries will be in a separate array
+  experience: AboutExperience[];
+  skills: AboutSkillGroup[];
+  projects: AboutProject[];
+  education: AboutEducation;
+  contact: AboutContact;
 }

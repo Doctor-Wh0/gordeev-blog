@@ -7,13 +7,13 @@ import { LanguageService } from '../../services/language.service';
   template: `
     <div class="about">
       <header class="about-header">
-        <h1>Максим Гордеев</h1>
-        <div class="role">{{ a().role }}</div>
-        <p class="summary">{{ a().summary }}</p>
+        <h1>{{ a.name }}</h1>
+        <div class="role">{{ a.role }}</div>
+        <p class="summary">{{ a.summary }}</p>
       </header>
 
       <section class="about-section">
-        <h2 class="section-title">{{ a().experienceTitle }}</h2>
+        <h2 class="section-title">{{ a.experienceTitle }}</h2>
         <div class="timeline">
           @for (job of experience; track job.company) {
             <div class="timeline-item">
@@ -36,7 +36,7 @@ import { LanguageService } from '../../services/language.service';
       </section>
 
       <section class="about-section">
-        <h2 class="section-title">{{ a().skillsTitle }}</h2>
+        <h2 class="section-title">{{ a.skillsTitle }}</h2>
         <div class="skills">
           @for (group of skills; track group.label) {
             <div class="skill-row">
@@ -52,7 +52,7 @@ import { LanguageService } from '../../services/language.service';
       </section>
 
       <section class="about-section">
-        <h2 class="section-title">{{ a().projectsTitle }}</h2>
+        <h2 class="section-title">{{ a.projectsTitle }}</h2>
         <div class="project-grid">
           @for (p of projects; track p.title) {
             <div class="project-card">
@@ -65,13 +65,13 @@ import { LanguageService } from '../../services/language.service';
 
       <footer class="about-footer">
         <div class="footer-block">
-          <h2 class="section-title">{{ a().educationTitle }}</h2>
+          <h2 class="section-title">{{ a.educationTitle }}</h2>
           <div class="edu-school">{{ education.school }}</div>
           <div class="edu-faculty">{{ education.faculty }}</div>
           <div class="edu-year">{{ education.year }}</div>
         </div>
         <div class="footer-block">
-          <h2 class="section-title">{{ a().contactTitle }}</h2>
+          <h2 class="section-title">{{ a.contactTitle }}</h2>
           <a class="contact-link" href="mailto:{{ contact.email }}">{{ contact.email }}</a>
           <a class="contact-link" href="{{ contact.telegramUrl }}" target="_blank" rel="noopener">{{ contact.telegram }}</a>
           <a class="contact-link" href="{{ contact.hh }}" target="_blank" rel="noopener">hh.ru</a>
@@ -263,103 +263,28 @@ import { LanguageService } from '../../services/language.service';
 })
 export class AboutComponent {
   get a() {
-    return this.langService.about;
+    return this.langService.about();
   }
 
-  experience = [
-    {
-      company: 'ЭНЭС ТЕХНОЛОДЖИС (ITFB)',
-      period: 'нояб. 2025 — наст. время',
-      role: 'C#/.NET-разработчик',
-      points: [
-        'Проект Московской биржи (MOEX): клиринговые системы, управление финансовыми рисками',
-        'Разработка и поддержка систем кредитных дефолтных свопов и облигационных операций',
-        'Миграция легаси-систем на актуальный стек .NET',
-        'Elasticsearch для аналитики, PostgreSQL для реляционных данных',
-        'CI/CD через GitLab, работа с Helm, ArgoCD, Kubernetes',
-      ],
-    },
-    {
-      company: 'ИНСАЙРЕС',
-      period: 'сен. 2025 — нояб. 2025',
-      role: 'Специалист, отдел разработки ПО',
-      points: [
-        'Разработка пропускных терминалов для проекта «Сибур»',
-        'Десктопные приложения для промышленного оборудования',
-        'Frontend: React, Backend: .NET, WCF',
-      ],
-    },
-    {
-      company: 'Совкомбанк Технологии',
-      period: 'дек. 2023 — июнь 2025',
-      role: 'Ведущий C#-разработчик',
-      points: [
-        'Разработка и поддержка системы кредитования и факторинга',
-        'Backend-модули: C#, ASP.NET Core, REST API, документация Swagger',
-        'Интеграция микросервисов через RabbitMQ, логирование и мониторинг (SEQ)',
-        'Frontend: Angular, TypeScript, Node.js; PostgreSQL',
-      ],
-    },
-    {
-      company: 'Deeplay',
-      period: 'май 2022 — дек. 2023',
-      role: 'Senior C# Developer',
-      points: [
-        'Разработка роботов-аниматоров для интеллектуальных карточных игр',
-        'Архитектура кроссплатформенного приложения (Xamarin, Android)',
-        'Развёртывание и эксплуатация микросервисов в Kubernetes',
-      ],
-    },
-    {
-      company: 'Artezio',
-      period: 'апр. 2021 — май 2022',
-      role: 'Старший программист C#',
-      points: [
-        'Raiffeisen Bank — платформа инвестиционных портфелей (ASP.NET, MS SQL)',
-        'Artezio Sport — платформа спортивного ориентирования (ASP.NET Core, Azure Table Storage)',
-        'B2W — логистика: расчёт времени и затрат на работу сотрудников и техники (Xamarin Forms, Kendo UI)',
-        'ART-ENGClasses — платформа онлайн-обучения (React, Redux)',
-      ],
-    },
-  ];
+  get experience() {
+    return this.langService.about().experience;
+  }
 
-  skills = [
-    { label: 'Backend', items: ['C#', '.NET Core', 'ASP.NET Core', 'ASP.NET MVC', 'WCF', 'Entity Framework', 'Microservices', 'REST API'] },
-    { label: 'Frontend', items: ['Angular', 'React', 'TypeScript', 'JavaScript', 'Node.js', 'Express.js', 'Redux', 'jQuery', 'HTML5', 'Bootstrap', 'WPF', 'PRISM'] },
-    { label: 'Data & DB', items: ['PostgreSQL', 'MS SQL', 'Elasticsearch', 'CosmosDB', 'Azure'] },
-    { label: 'DevOps', items: ['Docker', 'Kubernetes', 'Helm', 'ArgoCD', 'GitLab CI/CD', 'Jenkins', 'Ubuntu', 'Linux'] },
-    { label: 'ML / CV', items: ['Python', 'OpenCV', 'EmguCV', 'GStreamer', 'Machine Learning', 'Ollama', 'LLM-агенты'] },
-  ];
+  get skills() {
+    return this.langService.about().skills;
+  }
 
-  projects = [
-    {
-      title: 'Анализ котировок',
-      desc: 'Проектирование системы анализа котировок на рынках ценных бумаг и валют.',
-    },
-    {
-      title: 'ИИ-агенты',
-      desc: 'Работа с ИИ-агентами, развёртывание моделей на ollama и llama.',
-    },
-    {
-      title: 'CLR Internals',
-      desc: 'Изучение архитектур операционных систем и спецификации CLI (ECMA-335) для глубокого понимания работы CLR.',
-    },
-  ];
+  get projects() {
+    return this.langService.about().projects;
+  }
 
-  education = {
-    school: 'СГТУ им. Ю.А. Гагарина',
-    faculty: 'ИнПИТ, информационная безопасность автоматизированных систем',
-    year: '2019',
-  };
+  get education() {
+    return this.langService.about().education;
+  }
 
-  contact = {
-    email: 'maksim.gordeew2012@yandex.ru',
-    telegram: '@GordeevMaxim',
-    telegramUrl: 'https://t.me/GordeevMaxim',
-    hh: 'https://saratov.hh.ru/resume/dac08987ff0f164c250039ed1f434370366738?hhtmFrom=profile',
-    github: 'https://github.com/Doctor-Wh0',
-    phone: '+7 (908) 552-71-05',
-  };
+  get contact() {
+    return this.langService.about().contact;
+  }
 
   constructor(public langService: LanguageService) {}
 }
