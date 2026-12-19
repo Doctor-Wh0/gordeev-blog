@@ -1,6 +1,6 @@
 import { Injectable, signal, computed } from '@angular/core';
-import { Lang, HomeTranslations, NavTranslations, AboutTranslations } from '../i18n/types';
-import { homeRu, navRu, aboutRu, homeEn, navEn, aboutEn, homeIt, navIt, aboutIt } from '../i18n';
+import { Lang, HomeTranslations, NavTranslations, AboutTranslations, ThoughtsTranslations } from '../i18n/types';
+import { homeRu, navRu, aboutRu, homeEn, navEn, aboutEn, homeIt, navIt, aboutIt, thoughtsRu, thoughtsEn, thoughtsIt } from '../i18n';
 
 @Injectable({ providedIn: 'root' })
 export class LanguageService {
@@ -27,6 +27,14 @@ export class LanguageService {
       case 'en': return aboutEn;
       case 'it': return aboutIt;
       default: return aboutRu;
+    }
+  });
+
+  thoughts = computed<ThoughtsTranslations>(() => {
+    switch (this.currentLang()) {
+      case 'en': return thoughtsEn;
+      case 'it': return thoughtsIt;
+      default: return thoughtsRu;
     }
   });
 

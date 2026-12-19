@@ -63,3 +63,8 @@ export interface AboutTranslations {
   education: AboutEducation;
   contact: AboutContact;
 }
+
+export interface ThoughtsTranslations {
+  title: string;
+  hint: string;
+}

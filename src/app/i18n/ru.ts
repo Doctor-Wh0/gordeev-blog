@@ -1,4 +1,4 @@
-import { HomeTranslations, NavTranslations, AboutTranslations } from './types';
+import { HomeTranslations, NavTranslations, AboutTranslations, ThoughtsTranslations } from './types';
 
 export const homeRu: HomeTranslations = {
   name: 'Гордеев Максим',
@@ -106,4 +106,9 @@ export const aboutRu: AboutTranslations = {
     github: 'https://github.com/Doctor-Wh0',
     phone: '+7 (908) 552-71-05',
   },
+};
+
+export const thoughtsRu: ThoughtsTranslations = {
+  title: 'Мысли',
+  hint: 'Двигайте, прокручивайте и кликайте',
 };
